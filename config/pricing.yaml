@@ -1,0 +1,21 @@
+# What each model costs, in US dollars per MILLION tokens. Jarvis uses this to show your spending.
+# Keyed by the exact "model:" string in models.yaml. A model that is not listed counts as free (shown as $0).
+# Checked 2026-10-31 against published prices (Anthropic's cache multipliers: reading from the cache costs far
+# less than normal input, writing to it costs 1.25x). Anthropic's own Console is the final word on your bill;
+# these numbers are an estimate. Prices can change: update them here, no code needed.
+prices:
+  anthropic/claude-sonnet-5-5:
+    input: 2.00
+    output: 10.00
+    cache_read: 0.10
+    cache_write: 2.50
+  anthropic/claude-haiku-5-5:
+    input: 0.10
+    output: 0.50
+    cache_read: 0.01
+    cache_write: 0.125
+
+# Models whose name starts with one of these run on your own PC and cost nothing.
+free_prefixes:
+  - ollama/
+  - ollama_chat/

@@ -1,0 +1,28 @@
+# Voice settings (the code is in the voice/ folder).
+# Talk to Jarvis: press Enter on an EMPTY line, speak, and pause when you are done.
+# Everything runs on your PC: audio is never saved to disk and never sent anywhere.
+enabled: true
+
+# When should Jarvis speak its replies?
+#   when_spoken - only after you talked to it (typed messages get a text reply only)
+#   always      - every reply is read aloud
+#   never       - voice output off
+# In a session you can override this with /voice on, /voice off or /voice auto.
+speak: when_spoken
+
+input:
+  whisper_model: small.en    # tiny.en / base.en = faster but less accurate; medium.en = better but slower
+  language: en
+  device: cpu                # cpu works everywhere; "cuda" needs extra NVIDIA libraries (not set up)
+  compute_type: int8
+  silence_seconds: 1.2       # recording stops after this much quiet
+  max_record_seconds: 30
+  wait_for_speech_seconds: 8 # give up if you say nothing for this long
+  microphone: null           # null = Windows default. Or a device number / part of its name (see /devices)
+
+output:
+  voice: bm_george           # British male. Others: bm_lewis, bm_daniel, bm_fable, am_michael, am_adam, bf_emma, af_heart ... (see /voices)
+  language: en-gb            # en-gb for the bm_/bf_ voices, en-us for am_/af_ voices
+  speed: 1.0                 # 0.5 to 2.0
+  speaker: null              # null = Windows default output. Or a device number / part of its name (see /devices)
+  max_spoken_chars: 700      # longer replies are read in part; the rest stays on screen

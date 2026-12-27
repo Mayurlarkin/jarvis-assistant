@@ -1,0 +1,10 @@
+# Things Jarvis must NEVER save to memory. One rule per line.
+#
+# Already blocked automatically (you don't need to add these): passwords and PINs,
+# API keys and tokens, card numbers, bank account numbers, ID / passport / licence numbers.
+#
+# Add your own below:
+#   some words        = blocked if a memory contains this text (not case sensitive)
+#   re:some pattern   = a regular expression, for advanced use
+#
+# You can also add a rule from inside Jarvis:  /neverstore <text>

@@ -1,0 +1,30 @@
+# Jarvis does not send every tool to the model on every message (that costs tokens). It sends the "core" tools
+# (time, files, memory, skills, shell) plus any group below that your message seems to need. Once a group is
+# loaded it stays for the rest of the conversation. If Jarvis needs a group it was not given, it can ask for it
+# with the more_tools tool. Tools from a connected server (named like "slack__send") form their own group
+# automatically, named after the server; add keywords for it here if you want it loaded automatically.
+groups:
+  email:
+    about: search, read, reply to and send Gmail
+    tools: [gmail_search, gmail_read, gmail_send, gmail_reply]
+    keywords: [email, e-mail, mail, inbox, gmail, unread, reply, message, sender]
+  calendar:
+    about: look at, create, change and delete calendar events
+    tools: [calendar_list_events, calendar_create_event, calendar_update_event, calendar_delete_event]
+    keywords: [calendar, meeting, meetings, appointment, schedule, agenda, event, events, tomorrow, free time, remind]
+  market:
+    about: price quotes and candles for stocks, indices and forex
+    tools: [market_quote, market_history]
+    keywords: [price, quote, stock, stocks, forex, nasdaq, nas100, us30, spx, sp500, dow, eurusd, gbpusd, usdjpy, gold, xauusd, btc, bitcoin, chart, candle, candles, index, market]
+  vscode:
+    about: open files, folders and comparisons in VS Code
+    tools: [open_in_vscode, vscode_diff]
+    keywords: [vscode, vs code, visual studio code, open in code, diff]
+  web:
+    about: the browser (open pages, read them, click, type)
+    prefix: browser__
+    keywords: [browse, browser, website, web page, webpage, web site, google, search the web, search online, online, http, https, www., .com, .org, .net, .io, url, link, look up, latest news, open the page]
+  files:
+    about: extra file tools (search, folder tree, edit, move) on your allowed folders
+    prefix: filesystem__
+    keywords: [folder tree, directory tree, search files, find file, find files, edit file, move file, rename, move the file, create folder, create directory]

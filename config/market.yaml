@@ -1,0 +1,34 @@
+# Market data (tools/market_tools.py, core/marketdata.py): free quotes and candles for stocks and indices.
+#
+# provider: which source to use. Change this ONE line to swap it.
+#   yahoo       - no account or key. Covers stocks and indices worldwide. Unofficial (Yahoo can slow you down
+#                 or change things without warning), data may be delayed ~15 min. Good for personal use.
+#   twelvedata  - official, free key (twelvedata.com): about 800 requests/day, 8/minute. Put TWELVEDATA_API_KEY
+#                 in .env. Check which symbols the FREE plan includes (indices may need a paid plan).
+provider: yahoo
+
+display_timezone: Africa/Johannesburg   # candle times are shown in this time zone (yahoo)
+cache_seconds: 30                       # asking for the same thing again within this time costs no request
+
+# Short names you can use instead of provider symbols. (Cash-index prices differ slightly from broker CFDs
+# such as NAS100 or US30 because of spreads and contract differences.)
+aliases:
+  yahoo:
+    NAS100: "^NDX"
+    US100: "^NDX"
+    NASDAQ: "^IXIC"
+    US30: "^DJI"
+    DOW: "^DJI"
+    SPX500: "^GSPC"
+    US500: "^GSPC"
+    SP500: "^GSPC"
+    GER40: "^GDAXI"
+    DAX: "^GDAXI"
+    UK100: "^FTSE"
+    FTSE100: "^FTSE"
+    JP225: "^N225"
+    NIKKEI: "^N225"
+    TOP40: "^J200.JO"
+    VIX: "^VIX"
+    DXY: "DX-Y.NYB"
+  twelvedata: {}

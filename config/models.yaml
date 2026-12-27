@@ -1,0 +1,22 @@
+# Which brain Jarvis uses.
+#   active: auto   = Jarvis picks per message (rules in routing.yaml): local for small talk, cheap Claude for everyday
+#                    turns, strong Claude for hard ones. This saves a lot of money.
+#   active: <name> = always use that one (type /model <name> while running, /model auto to go back).
+active: auto
+
+models:
+  claude-sonnet:           # the strong brain: best for hard, long or browser tasks
+    model: anthropic/claude-sonnet-5-5
+    max_tokens: 4096
+  claude-haiku:            # the cheap brain: roughly 20x cheaper, good for everyday tasks and tools
+    model: anthropic/claude-haiku-5-5
+    max_tokens: 4096
+  ollama-local:            # free, runs on your PC through Ollama (see OLLAMA_SETUP.md). Small and weaker.
+    model: ollama_chat/qwen3:4b
+    api_base: http://localhost:11434
+    max_tokens: 1536
+    timeout: 120
+    params:
+      num_ctx: 6144        # how much text the local model can see at once (more = more video memory)
+      temperature: 0.4
+      think: false         # do not let the model spend its whole answer budget 'thinking' (qwen3 does this by default)

@@ -1,0 +1,6 @@
+# Settings for the Jarvis web page (start it with:  python ui.py).
+# The page only ever listens on THIS computer (127.0.0.1); that is not configurable on purpose.
+port: 8765                       # change it if another program already uses this port
+open_browser: true               # open the page automatically when Jarvis starts
+approval_timeout_seconds: 300    # an "Allow?" question nobody answers in this time counts as "No"
+max_message_chars: 8000          # longest message you can send from the page

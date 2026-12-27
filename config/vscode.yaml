@@ -1,0 +1,11 @@
+# VS Code integration (tools/vscode_tools.py). Jarvis can OPEN files, folders and diffs in VS Code for you.
+# It always asks first, can only open things inside the folders below, and never opens .env files.
+# It cannot read your editor, install extensions or run VS Code commands.
+
+# Your workspace folder (from permissions.yaml) is always allowed. Add more folders here:
+extra_folders:
+  - C:/Dev
+
+# Leave empty to find VS Code automatically. If it can't be found, put the full path to Code.exe, e.g.
+#   executable: C:/Users/YourName/AppData/Local/Programs/Microsoft VS Code/Code.exe
+executable: ""

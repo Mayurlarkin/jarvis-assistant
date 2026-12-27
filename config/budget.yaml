@@ -1,0 +1,11 @@
+# Spending guard. Paid models (Claude) are counted in US dollars per day (your PC's clock, resets at midnight).
+# You can also change the limit from the web page, or inside Jarvis with:  /budget 3
+daily_limit_usd: 2.00
+
+# Jarvis warns you when the day's spending reaches this fraction of the limit.
+warn_at: 0.8
+
+# What happens when the limit is reached:
+#   local = keep answering with the free local model (Ollama) if it is running, otherwise stop
+#   stop  = stop answering until tomorrow or until you raise the limit
+at_limit: local

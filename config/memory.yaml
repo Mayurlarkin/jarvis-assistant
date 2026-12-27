@@ -1,0 +1,21 @@
+# Long-term memory settings. Changes apply the next time you start Jarvis.
+
+# The small local model that finds memories by meaning. It runs on your CPU (no GPU needed).
+# The first start downloads it once (about 90 MB) into data/models/.
+# If you change this, memories are re-indexed automatically.
+embedding_model: sentence-transformers/all-MiniLM-L6-v2
+
+# true  = Jarvis saves useful things automatically and tells you each time.
+# false = Jarvis only saves when you explicitly say "remember this".
+# (Inside Jarvis you can flip it for the current session with /autosave on|off.)
+autosave: true
+
+# How many memories are shown to Jarvis automatically with each of your messages.
+top_k: 6
+
+# How similar (0 to 1) a memory must be to your message to be shown. Raise it if Jarvis brings up
+# irrelevant memories; lower it if it misses relevant ones.
+min_score: 0.30
+
+# How similar a new memory must be to an existing one to count as a duplicate.
+duplicate_score: 0.90

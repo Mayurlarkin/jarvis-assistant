@@ -1,0 +1,87 @@
+# Permission tiers:
+#   read    = runs automatically
+#   confirm = Jarvis asks you (y/n) before running it
+#   blocked = never runs
+# Any tool not listed here uses "default".
+tools:
+  get_current_time: read
+  more_tools: read
+  list_directory: read
+  read_file: read
+  write_file: confirm
+  delete_file: confirm
+  run_shell: confirm
+  # Memory: saving is automatic (you see a notice and can edit/delete later); deleting asks first.
+  remember: read
+  recall: read
+  update_memory: read
+  search_history: read
+  forget: confirm
+  # Skills: reading and proposing are automatic (a proposal does nothing until you /approve it);
+  # running a skill's script always asks first and shows the exact command.
+  load_skill: read
+  propose_skill: read
+  propose_skill_script: read
+  review_lessons: read
+  run_skill_script: confirm
+
+  # ---- Connected tools (MCP). Exact names first, then patterns, then "default" below. ----
+  # Filesystem: reading is automatic; changing anything asks first.
+  filesystem__read_text_file: read
+  filesystem__search_files: read
+  filesystem__directory_tree: read
+  filesystem__get_file_info: read
+  filesystem__edit_file: confirm
+  filesystem__create_directory: confirm
+  filesystem__move_file: confirm
+  # Browser: looking at the current page is automatic. Going to a web address asks first, because the
+  # address itself can carry information out (and a page can be a trap). Clicking, typing and
+  # anything that changes a page also ask. You can relax browser__browser_navigate to "read" later.
+  browser__browser_snapshot: read
+  browser__browser_find: read
+  browser__browser_take_screenshot: read
+  browser__browser_console_messages: read
+  browser__browser_network_requests: read
+  browser__browser_network_request: read
+  browser__browser_wait_for: read
+  browser__browser_tabs: read
+  browser__browser_navigate_back: read
+  browser__browser_hover: read
+  browser__browser_resize: read
+  browser__browser_close: read
+  browser__browser_navigate: confirm
+  browser__browser_click: confirm
+  browser__browser_type: confirm
+  browser__browser_fill_form: confirm
+  browser__browser_press_key: confirm
+  browser__browser_select_option: confirm
+  browser__browser_drag: confirm
+  browser__browser_file_upload: confirm
+  browser__browser_handle_dialog: confirm
+  browser__browser_evaluate: confirm
+  # Gmail and Calendar (tools/google_tools.py). Reading is automatic; anything that sends an email or
+  # changes your calendar asks first and shows exactly what it would do. There is no tool to delete mail.
+  gmail_search: read
+  gmail_read: read
+  calendar_list_events: read
+  gmail_send: confirm
+  gmail_reply: confirm
+  calendar_create_event: confirm
+  calendar_update_event: confirm
+  calendar_delete_event: confirm
+  # VS Code (tools/vscode_tools.py): opening files, folders and comparisons in VS Code. Always asks.
+  open_in_vscode: confirm
+  vscode_diff: confirm
+  # Market data (tools/market_tools.py): read-only price lookups from a fixed provider.
+  market_quote: read
+  market_history: read
+  # Patterns also work, e.g.  "somenewserver__*": confirm   (a tool nobody listed asks anyway)
+
+default: confirm
+
+# Jarvis's file tools can ONLY touch these folders (and anything inside them).
+# A relative path here is relative to the jarvis folder. Add more folders if you want, e.g.:
+#   - C:/Users/YourName/Documents/JarvisNotes
+# Files named ".env*" are always blocked, no matter where they are.
+allowed_folders:
+  - workspace

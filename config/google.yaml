@@ -1,0 +1,6 @@
+# Gmail and Google Calendar settings (the tools are in tools/google_tools.py).
+# Sign in once with:  python google_login.py
+timezone: Africa/Johannesburg   # used for events that you give without a time zone
+max_search_results: 10          # most emails returned by one search
+email_body_chars: 6000          # longer emails are cut to this many characters before Jarvis reads them
+max_recipients: 10              # most addresses in one email

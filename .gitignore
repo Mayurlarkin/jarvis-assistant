@@ -1,0 +1,42 @@
+# ---- Secrets and personal data: NEVER commit these ----
+.env
+.env.*
+!.env.example
+data/
+workspace/
+*.pem
+*.key
+*google_token*
+client_secret*.json
+credentials*.json
+
+# ---- Things Jarvis creates while running ----
+skills/_proposed/
+skills/_archive/
+*.db
+*.sqlite
+*.sqlite3
+*.jsonl
+*.log
+*.part
+*.verified
+
+# ---- Python and tooling ----
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+
+# ---- Editors and Windows ----
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+*.zip
+
+# Browser tool snapshots (can contain page content and location)
+.playwright-mcp/

@@ -1,0 +1,29 @@
+# How Jarvis picks a brain when the brain is set to "auto" (the default).
+# To pin one brain for a session use /model <name>; /model auto returns to this.
+auto:
+  cheap_brain: claude-haiku      # does most everyday turns (very low cost)
+  strong_brain: claude-sonnet    # used for harder, longer or browser turns
+  local_brain: ollama-local      # free, on your PC; used for small talk, when Claude is unreachable, and at the daily limit
+
+  # A turn goes to the strong brain if ANY of these is true:
+  strong_if_words_over: 80
+  strong_if_code_block: true
+  strong_groups: [web]           # tool groups that need the strong brain (see toolgroups.yaml)
+  strong_keywords: [analyze, analyse, compare, plan, strategy, write, draft, essay, debug, refactor, review,
+                    summarize, summarise, research, design, explain in detail, step by step, proofread]
+
+  # Small talk goes to the local brain (only if it is installed and running; otherwise the cheap brain answers).
+  use_local_for_small_talk: true
+  small_talk_max_words: 8
+  small_talk_patterns: ["^(hi|hello|hey|yo|howzit|sup)\\b", "^(thanks|thank you|cheers|ta)\\b", "^good (morning|afternoon|evening|night)\\b",
+                        "^(ok|okay|cool|nice|great|awesome|got it|sounds good|lol|haha)\\b", "^how are you\\b", "^who are you\\b"]
+
+  # If the chosen Claude brain fails (no internet, key problem), try the local brain.
+  fallback_to_local: true
+
+# Ways Jarvis keeps each request small (fewer tokens = lower cost).
+savings:
+  tool_result_chars: 12000       # longest tool result (a web page, a file...) the model is shown in full
+  old_tool_result_chars: 600     # results from earlier turns are shortened to this
+  # The local model is small, so it only gets these few tools and a short instruction text.
+  local_tools: [get_current_time, recall, remember, update_memory]

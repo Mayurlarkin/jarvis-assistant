@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jarvis</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/hud.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="brand-dot" aria-hidden="true"></span>J.A.R.V.I.S.</div>
+  <div class="controls">
+    <label class="chip" for="model-select"><span class="chip-label">Brain</span>
+      <select id="model-select" disabled></select>
+    </label>
+    <span class="usage-wrap">
+      <button class="chip" id="usage-chip" type="button" aria-expanded="false" aria-controls="budget-pop" title="Today's spending on Claude. Click to change the daily limit."><span class="chip-label">Today</span> <span id="usage-text">$0.00 / $2.00</span></button>
+      <form id="budget-pop" class="budget-pop" hidden>
+        <div id="usage-detail" class="note"></div>
+        <label for="budget-input" class="chip-label">Daily limit (US$)</label>
+        <div class="row"><input id="budget-input" type="number" min="0" max="10000" step="any" inputmode="decimal"><button class="btn small" type="submit">Save</button></div>
+        <p class="note">At the limit Jarvis switches to the free local brain if it is running, otherwise it stops answering. Estimates only: Anthropic's Console has the exact bill.</p>
+      </form>
+    </span>
+    <button class="chip" id="voice-mode" type="button" title="When Jarvis speaks: auto = only after you talked"><span class="chip-label">Voice replies</span> <span id="voice-mode-value">auto</span></button>
+    <button class="chip" id="reset-button" type="button" title="Clear this conversation (memories are kept)">New conversation</button>
+    <span class="chip status" id="connection" role="status">Connecting...</span>
+  </div>
+</header>
+
+<main class="grid">
+  <aside class="panel" id="tools-panel" aria-labelledby="tools-title">
+    <h2 id="tools-title">Active tools</h2>
+    <div id="servers" class="servers"></div>
+    <h3>Activity</h3>
+    <ol id="feed" class="feed"><li class="empty">Nothing yet. Tools Jarvis uses will appear here.</li></ol>
+  </aside>
+
+  <section class="center" aria-label="Conversation">
+    <div class="orb-wrap">
+      <canvas id="orb" width="400" height="400" aria-hidden="true"></canvas>
+      <div id="state-label" class="state-label" role="status">Starting</div>
+    </div>
+    <div id="approvals" class="approvals" aria-live="assertive"></div>
+    <div id="log" class="log" role="log" aria-live="polite" aria-label="Chat log"></div>
+    <form id="composer" class="composer" autocomplete="off">
+      <textarea id="input" rows="1" maxlength="8000" placeholder="Type to Jarvis (Enter sends, Shift+Enter for a new line)" aria-label="Message to Jarvis"></textarea>
+      <button type="button" id="talk-button" class="btn" title="Click, then speak and pause">Talk</button>
+      <button type="submit" id="send-button" class="btn primary">Send</button>
+      <button type="button" id="stop-button" class="btn danger" hidden>Stop</button>
+    </form>
+  </section>
+
+  <aside class="panel" id="memory-panel" aria-labelledby="memory-title">
+    <h2 id="memory-title">Memory <span id="memory-count" class="count"></span></h2>
+    <div class="row">
+      <input id="memory-search" type="search" placeholder="Search memories" aria-label="Search memories">
+      <select id="memory-filter" aria-label="Filter by type"><option value="">All</option></select>
+    </div>
+    <p id="memory-note" class="note" role="status"></p>
+    <ul id="memory-list" class="memory-list"></ul>
+    <form id="memory-add" class="memory-add">
+      <h3>Add a memory</h3>
+      <div class="row">
+        <select id="memory-type" aria-label="Type of memory"></select>
+        <input id="memory-text" type="text" maxlength="1000" placeholder="Something to remember" aria-label="New memory">
+        <button class="btn" type="submit">Add</button>
+      </div>
+    </form>
+  </aside>
+</main>
+<script src="/hud.js"></script>
+</body>
+</html>

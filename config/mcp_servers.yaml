@@ -1,0 +1,51 @@
+# MCP servers: the connected tools (filesystem, browser, later email and calendar...).
+# To add a tool: add an entry under "servers". Its tools appear as <server>__<tool>.
+# Any tool you have not classified in config/permissions.yaml asks for your confirmation.
+#
+# The server programs live in the mcp-servers folder. They are installed ONCE with
+#     cd mcp-servers
+#     npm ci --ignore-scripts
+# (exact versions are pinned in mcp-servers/package-lock.json; no install scripts are run).
+#
+# Placeholders you can use in args:  {ROOT} = the jarvis folder, {WORKSPACE} = your workspace folder,
+# {ALLOWED_FOLDERS} = every folder listed under allowed_folders in permissions.yaml.
+settings:
+  startup_timeout_seconds: 40
+  call_timeout_seconds: 90
+
+servers:
+  filesystem:
+    enabled: true
+    command: node
+    args:
+      - "{ROOT}/mcp-servers/node_modules/@modelcontextprotocol/server-filesystem/dist/index.js"
+      - "{ALLOWED_FOLDERS}"
+    # Jarvis already has simple read/write/list tools for the same folders. These duplicates are
+    # left out so the model is not confused (and fewer tool descriptions are sent every turn).
+    exclude_tools:
+      - read_file
+      - read_media_file
+      - read_multiple_files
+      - write_file
+      - list_directory
+      - list_directory_with_sizes
+      - list_allowed_directories
+
+  browser:
+    enabled: true
+    command: node
+    args:
+      - "{ROOT}/mcp-servers/node_modules/@playwright/mcp/cli.js"
+      - "--browser"
+      - msedge        # uses the Microsoft Edge already on your PC; nothing to download
+      - "--isolated"  # a fresh private profile each time: no saved logins or cookies
+      # Remove the next line to run the browser without a visible window (headless):
+      # - "--headless"
+    # Servers only receive a few basic environment variables. Edge is found through these:
+    pass_env: [PROGRAMFILES, "PROGRAMFILES(X86)", PROGRAMW6432, WINDIR, COMPUTERNAME]
+    # Rarely needed tools are left out to keep each request small:
+    exclude_tools:
+      - browser_run_code_unsafe
+      - browser_drop
+      - browser_emulate_media
+      - browser_take_screenshot  # pictures are not passed to the model yet, so it would only waste a turn

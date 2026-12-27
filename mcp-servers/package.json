@@ -1,0 +1,10 @@
+{
+  "name": "jarvis-mcp-servers",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MCP servers used by Jarvis, installed once from the lockfile with: npm ci --ignore-scripts",
+  "dependencies": {
+    "@modelcontextprotocol/server-filesystem": "2026.8.31",
+    "@playwright/mcp": "0.0.83"
+  }
+}
